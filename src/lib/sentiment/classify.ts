@@ -10,7 +10,7 @@
 
 import type { NewsArticle } from '@/types/news';
 
-const GEMINI_MODEL   = 'gemini-2.0-flash-lite';
+const GEMINI_MODEL   = 'gemini-3.5-flash-lite';
 const GEMINI_API_URL = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
 
 interface SentimentResult {

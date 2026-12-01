@@ -162,24 +162,27 @@ export async function getRecentArticlesForDigest(
 
 export async function getLatestPolymarketSnaps(
   symbol: string,
-  limit:  number = 5,
+  limit:  number = 6,
 ): Promise<PolymarketSnapshot[]> {
   const { rows } = await db.query(`
-    SELECT DISTINCT ON (market_id)
-      id, market_id, question, symbols, yes_prob, no_prob, fetched_at
-    FROM polymarket_snapshots
-    WHERE $1 = ANY(symbols)
-    ORDER BY market_id, fetched_at DESC
+    SELECT * FROM (
+      SELECT DISTINCT ON (market_id)
+        id, market_id, question, symbols, yes_prob, no_prob, fetched_at
+      FROM polymarket_snapshots
+      WHERE $1 = ANY(symbols)
+      ORDER BY market_id, fetched_at DESC
+    ) latest
+    ORDER BY fetched_at DESC, ABS(yes_prob - 0.5) ASC
     LIMIT $2
   `, [symbol, limit]);
 
   return rows.map((r) => ({
-    id:        r['id'] as string,
+    id:        String(r['id']),
     marketId:  r['market_id'] as string,
     question:  r['question'] as string,
     symbols:   r['symbols'] as string[],
-    yesProb:   r['yes_prob'] as number,
-    noProb:    r['no_prob'] as number,
+    yesProb:   Number(r['yes_prob']),
+    noProb:    Number(r['no_prob']),
     fetchedAt: (r['fetched_at'] as Date).toISOString(),
   }));
 }

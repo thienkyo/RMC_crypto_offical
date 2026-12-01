@@ -19,6 +19,7 @@ import { useChartStore } from '@/store/chart';
 import { useNewsFeed } from '@/hooks/useNewsFeed';
 import { SentimentHeatBar } from './SentimentHeatBar';
 import { HourlyDigest } from './HourlyDigest';
+import { PolymarketSection } from './PolymarketSection';
 import { CustomNewsSection } from './CustomNewsSection';
 import { NewsItem } from './NewsItem';
 
@@ -126,6 +127,11 @@ export function NewsFeed() {
       {/* Hourly digest (collapsed by default) */}
       <div className="flex-shrink-0 pt-2">
         <HourlyDigest symbol={symbol} />
+      </div>
+
+      {/* Polymarket prediction market odds */}
+      <div className="flex-shrink-0">
+        <PolymarketSection symbol={symbol} />
       </div>
 
       {/* Custom user-configured feeds */}

@@ -103,14 +103,17 @@ describe('AI Order Decision Evaluator', () => {
     const { LATEST_MODELS } = await import('./types');
     expect(LATEST_MODELS.claude.default).toBe('claude-opus-5-1');
     expect(LATEST_MODELS.chatgpt.default).toBe('gpt-5.1');
-    expect(LATEST_MODELS.gemini.default).toBe('gemini-3.8-flash');
+    expect(LATEST_MODELS.gemini.default).toBe('gemini-4-neon');
 
     expect(LATEST_MODELS.claude.options.some((o) => o.id === 'claude-opus-5-1')).toBe(true);
     expect(LATEST_MODELS.claude.options.some((o) => o.id.includes('claude-3-7-sonnet'))).toBe(true);
     expect(LATEST_MODELS.chatgpt.options.some((o) => o.id === 'gpt-5.1')).toBe(true);
     expect(LATEST_MODELS.chatgpt.options.some((o) => o.id === 'gpt-6-astra')).toBe(true);
-    expect(LATEST_MODELS.gemini.options.some((o) => o.id === 'gemini-3.8-flash')).toBe(true);
-    expect(LATEST_MODELS.gemini.options.some((o) => o.id === 'gemini-3.8-live')).toBe(true);
+    expect(LATEST_MODELS.gemini.options.some((o) => o.id === 'gemini-4-neon')).toBe(true);
+    expect(LATEST_MODELS.gemini.options.some((o) => o.id === 'gemini-4-argon')).toBe(true);
+    expect(LATEST_MODELS.gemini.options.some((o) => o.id === 'gemini-4-carbon')).toBe(true);
+    expect(LATEST_MODELS.gemini.options.some((o) => o.id === 'gemini-4-hydrogen')).toBe(true);
+    expect(LATEST_MODELS.gemini.options.some((o) => o.id === 'gemini-3.5-flash-lite')).toBe(true);
   });
 
   it('converts dollar amounts to max output tokens intuitively', async () => {

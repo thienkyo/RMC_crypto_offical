@@ -57,6 +57,18 @@ export function buildEvaluationUserPrompt(payload: EvaluationPromptPayload): str
         .join('\n')
     : '  No recent news headlines for this symbol.';
 
+  const polymarketList =
+    sentiment.polymarketOdds && sentiment.polymarketOdds.length > 0
+      ? `\n- Polymarket Prediction Odds:\n` +
+        sentiment.polymarketOdds
+          .slice(0, 5)
+          .map(
+            (p, i) =>
+              `  ${i + 1}. "${p.question}" → YES: ${Math.round(p.yesProb * 100)}% / NO: ${Math.round(p.noProb * 100)}%`,
+          )
+          .join('\n')
+      : '';
+
   const patternList = technical.activePatterns.length > 0
     ? technical.activePatterns.join(', ')
     : 'None detected';
@@ -113,7 +125,7 @@ ${htfSection}${volatilitySection}${derivativesSection}
 ### NEWS & SOCIAL MEDIA SENTIMENT CONTEXT
 - Overall Aggregate Sentiment: ${sentiment.overallLabel.toUpperCase()} (Score: ${sentiment.averageScore.toFixed(2)} [-1.0 bearish to +1.0 bullish], Sampled: ${sentiment.totalArticlesSampled} items)
 - Recent Cross-Channel Headlines (News, Telegram, X, Tech, YouTube):
-${headlineList}
+${headlineList}${polymarketList}
 
 Evaluate this setup and return ONLY the JSON object.`;
 }

@@ -42,6 +42,8 @@ const NAME_MAP: Record<string, string> = {
   uniswap: 'UNIUSDT',
   cosmos: 'ATOMUSDT',
   stellar: 'XLMUSDT',
+  'near protocol': 'NEARUSDT',
+  'pax gold': 'PAXGUSDT',
 
   // ── Mag7 & Hardware stocks ──────────────────────────────────────────────
   apple: 'AAPL',
@@ -100,6 +102,8 @@ const TICKER_MAP: Record<string, string> = {
   UNI: 'UNIUSDT',
   ATOM: 'ATOMUSDT',
   XLM: 'XLMUSDT',
+  NEAR: 'NEARUSDT',
+  PAXG: 'PAXGUSDT',
 
   // ── Mag7 & Hardware stocks ──────────────────────────────────────────────
   AAPL: 'AAPL',

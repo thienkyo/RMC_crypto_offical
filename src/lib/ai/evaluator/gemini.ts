@@ -46,9 +46,10 @@ export async function evaluateWithGemini(
     },
   };
 
+  const FALLBACK_MODEL = 'gemini-3.5-flash-lite';
   const modelsToTry = [configuredModel];
-  if (configuredModel !== 'gemini-2.5-flash') {
-    modelsToTry.push('gemini-2.5-flash');
+  if (configuredModel !== FALLBACK_MODEL) {
+    modelsToTry.push(FALLBACK_MODEL);
   }
 
   let lastError: Error | null = null;
@@ -66,8 +67,8 @@ export async function evaluateWithGemini(
 
       if (!res.ok) {
         const errorText = await res.text().catch(() => '');
-        if ((res.status === 503 || res.status === 404) && model !== 'gemini-2.5-flash') {
-          console.warn(`[Gemini Evaluator] Model ${model} returned ${res.status}. Falling back to gemini-2.5-flash...`);
+        if ((res.status === 503 || res.status === 404) && model !== FALLBACK_MODEL) {
+          console.warn(`[Gemini Evaluator] Model ${model} returned ${res.status}. Falling back to ${FALLBACK_MODEL}...`);
           continue;
         }
         throw new Error(`Gemini API error ${res.status}: ${errorText}`);
@@ -82,7 +83,7 @@ export async function evaluateWithGemini(
       return parseAndValidateEvaluationResponse(text, 'gemini', model);
     } catch (err) {
       lastError = err instanceof Error ? err : new Error(String(err));
-      if (model !== 'gemini-2.5-flash') {
+      if (model !== FALLBACK_MODEL) {
         console.warn(`[Gemini Evaluator] Call with ${model} failed, trying fallback:`, lastError.message);
         continue;
       }

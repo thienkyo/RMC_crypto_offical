@@ -181,7 +181,7 @@ export function SettingsForm({ initial }: Props) {
                 onChange={setGeminiModel}
                 options={LATEST_MODELS.gemini.options}
                 accentBorder="focus:border-cyan-400"
-                placeholder="e.g. gemini-3.8-flash"
+                placeholder="e.g. gemini-4-neon"
               />
 
               <div>

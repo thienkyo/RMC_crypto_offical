@@ -2,8 +2,8 @@
  * Gemini Vision client — server-side only.
  *
  * Uses the Gemini REST API directly (no SDK) to avoid extra dependencies.
- * Model: dynamically loaded from Settings (defaults to gemini-3.8-flash).
- * Automatic fallback to gemini-2.5-flash if primary model experiences 503 spikes.
+ * Model: dynamically loaded from Settings (defaults to gemini-4-neon).
+ * Automatic fallback to gemini-3.5-flash-lite if primary model experiences 503 spikes.
  *
  * Never import this file from client components.
  */
@@ -12,7 +12,8 @@ import type { ChartAnalysis } from './types';
 import { CHART_ANALYSIS_SYSTEM_PROMPT, buildChartPrompt } from './prompts';
 import { getAiKey, getAiModel } from '@/lib/db/aiSettings';
 
-export const GEMINI_MODEL_NAME = 'gemini-3.8-flash';
+export const GEMINI_MODEL_NAME = 'gemini-4-neon';
+const GEMINI_FALLBACK_MODEL = 'gemini-3.5-flash-lite';
 
 /** Gemini REST API response shape (minimal — only fields we use). */
 interface GeminiResponse {
@@ -50,8 +51,8 @@ export async function analyzeChartWithGemini(
 
   const primaryModel = (await getAiModel('gemini')) || GEMINI_MODEL_NAME;
   const modelsToTry = [primaryModel];
-  if (primaryModel !== 'gemini-2.5-flash') {
-    modelsToTry.push('gemini-2.5-flash');
+  if (primaryModel !== GEMINI_FALLBACK_MODEL) {
+    modelsToTry.push(GEMINI_FALLBACK_MODEL);
   }
 
   const body = {
@@ -96,8 +97,8 @@ export async function analyzeChartWithGemini(
       if (!response.ok) {
         const text = await response.text().catch(() => '');
         // If 503 high demand or 404, fall back to next model
-        if ((response.status === 503 || response.status === 404) && model !== 'gemini-2.5-flash') {
-          console.warn(`[Gemini Vision] Model ${model} returned ${response.status}. Falling back to gemini-2.5-flash...`);
+        if ((response.status === 503 || response.status === 404) && model !== GEMINI_FALLBACK_MODEL) {
+          console.warn(`[Gemini Vision] Model ${model} returned ${response.status}. Falling back to ${GEMINI_FALLBACK_MODEL}...`);
           continue;
         }
         throw new Error(`Gemini API error ${response.status}: ${text}`);
@@ -151,7 +152,7 @@ export async function analyzeChartWithGemini(
       };
     } catch (err) {
       lastError = err instanceof Error ? err : new Error(String(err));
-      if (model !== 'gemini-2.5-flash') {
+      if (model !== GEMINI_FALLBACK_MODEL) {
         console.warn(`[Gemini Vision] Call with ${model} failed, trying fallback:`, lastError.message);
         continue;
       }

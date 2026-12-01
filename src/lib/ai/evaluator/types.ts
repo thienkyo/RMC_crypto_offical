@@ -31,13 +31,14 @@ export const LATEST_MODELS = {
     ],
   },
   gemini: {
-    default: 'gemini-3.8-flash',
+    default: 'gemini-4-neon',
     options: [
-      { id: 'gemini-3.8-flash', label: 'Google Gemini 3.8 Flash (Latest Workhorse Flagship)' },
-      { id: 'gemini-3.8-live',  label: 'Google Gemini 3.8 Live (Extended Thinking)' },
-      { id: 'gemini-2.5-flash', label: 'Google Gemini 2.5 Flash' },
-      { id: 'gemini-2.5-pro',   label: 'Google Gemini 2.5 Pro (Deep Reasoning)' },
-      { id: 'gemini-2.0-flash', label: 'Google Gemini 2.0 Flash' },
+      { id: 'gemini-4-neon',         label: 'Google Gemini 4 Neon (Latest Balanced Flagship)' },
+      { id: 'gemini-4-argon',        label: 'Google Gemini 4 Argon (Frontier Financial Reasoning)' },
+      { id: 'gemini-4-carbon',       label: 'Google Gemini 4 Carbon (Maximum Frontier Depth)' },
+      { id: 'gemini-4-hydrogen',     label: 'Google Gemini 4 Hydrogen (Fast Agentic Execution)' },
+      { id: 'gemini-3.8-flash',      label: 'Google Gemini 3.8 Flash (Workhorse Speed)' },
+      { id: 'gemini-3.5-flash-lite', label: 'Google Gemini 3.5 Flash-Lite (Ultra-Fast / Budget)' },
     ],
   },
 } as const;
@@ -183,6 +184,11 @@ export interface SentimentSnapshot {
     title: string;
     publishedAt: string;
     sentimentScore?: number;
+  }>;
+  polymarketOdds?: Array<{
+    question: string;
+    yesProb: number;
+    noProb: number;
   }>;
 }
 

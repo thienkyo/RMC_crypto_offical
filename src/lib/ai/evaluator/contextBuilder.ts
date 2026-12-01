@@ -19,7 +19,7 @@ import { adx } from '@/lib/indicators/adx';
 import { atr } from '@/lib/indicators/atr';
 import { cvd_divergence } from '@/lib/indicators/cvd_divergence';
 import * as patterns from '@/lib/patterns';
-import { getArticlesForSymbol } from '@/lib/db/news';
+import { getArticlesForSymbol, getLatestPolymarketSnaps } from '@/lib/db/news';
 import { fetchDerivativesMetrics } from '@/lib/exchange/binance';
 
 export interface BuildContextParams {
@@ -376,8 +376,17 @@ function buildHtfSnapshot(
 
 async function buildSentimentSnapshot(symbol: string): Promise<SentimentSnapshot> {
   try {
-    // Look back up to 48 hours for relevant news
-    const articles = await getArticlesForSymbol(symbol, 20);
+    // Look back up to 48 hours for relevant news + latest Polymarket prediction odds
+    const [articles, polySnaps] = await Promise.all([
+      getArticlesForSymbol(symbol, 20),
+      getLatestPolymarketSnaps(symbol, 5).catch(() => []),
+    ]);
+
+    const polymarketOdds = polySnaps.map((p) => ({
+      question: p.question,
+      yesProb: Number(p.yesProb) || 0,
+      noProb: Number(p.noProb) || 0,
+    }));
 
     if (!articles || articles.length === 0) {
       return {
@@ -385,6 +394,7 @@ async function buildSentimentSnapshot(symbol: string): Promise<SentimentSnapshot
         overallLabel: 'neutral',
         totalArticlesSampled: 0,
         recentHeadlines: [],
+        polymarketOdds: polymarketOdds.length > 0 ? polymarketOdds : undefined,
       };
     }
 
@@ -413,6 +423,7 @@ async function buildSentimentSnapshot(symbol: string): Promise<SentimentSnapshot
       overallLabel,
       totalArticlesSampled: articles.length,
       recentHeadlines,
+      polymarketOdds: polymarketOdds.length > 0 ? polymarketOdds : undefined,
     };
   } catch (err) {
     console.warn('[contextBuilder] Error fetching news sentiment:', err);

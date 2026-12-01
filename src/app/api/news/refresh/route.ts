@@ -28,7 +28,7 @@ import { summarizeArticle } from '@/lib/sentiment/summarize';
 export const maxDuration = 60; // generous — this fans out to several external feeds
 
 const HIGH_SIGNAL_THRESHOLD = 0.65;
-const GEMINI_MODEL_NAME     = 'gemini-2.0-flash-lite';
+const GEMINI_MODEL_NAME     = 'gemini-3.5-flash-lite';
 const MAX_SENTIMENT_BATCHES = 4; // up to 200 articles per refresh — bounds runtime
 
 interface RefreshSummary {
